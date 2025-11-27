@@ -1,0 +1,106 @@
+<!-- index.html único -->
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Directorio de Contactos</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin:0; background:#f5f7fb; }
+    header { background:#283593; color:#fff; padding:20px; text-align:center; }
+    .contenedor { max-width:1000px; margin:30px auto; padding:0 20px;
+      display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:16px; }
+    .tarjeta { background:#fff; border:2px solid #cfd8dc; border-radius:12px; padding:20px; cursor:pointer;
+      box-shadow:0 4px 12px rgba(0,0,0,0.06); transition:transform .15s, box-shadow .15s, border-color .15s; }
+    .tarjeta:hover { transform:translateY(-3px); box-shadow:0 8px 18px rgba(0,0,0,0.10); border-color:#90caf9; }
+    .nombre { font-size:1.1rem; font-weight:bold; color:#263238; margin-bottom:6px; }
+    .detalle { font-size:.95rem; color:#546e7a; }
+    /* Modal */
+    .overlay { position:fixed; inset:0; background:rgba(0,0,0,0.45); display:none; align-items:center; justify-content:center; }
+    .modal { background:#fff; max-width:700px; width:90%; border-radius:12px; padding:22px; box-shadow:0 10px 24px rgba(0,0,0,0.2); }
+    .titulo { margin:0 0 6px; font-size:1.5rem; color:#263238; }
+    .sub { color:#607d8b; margin:0 0 16px; }
+    .bloque { margin:12px 0; }
+    .etiqueta { font-weight:bold; color:#37474f; margin-bottom:6px; }
+    .valor { color:#455a64; line-height:1.6; }
+    .cerrar { margin-top:16px; display:inline-block; background:#283593; color:#fff; border:none; padding:10px 16px; border-radius:8px; cursor:pointer; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Directorio de Contactos</h1>
+    <p>Haz clic en un rectángulo para ver más información.</p>
+  </header>
+
+  <section class="contenedor">
+    <div class="tarjeta" data-id="ana">
+      <div class="nombre">Ana López</div>
+      <div class="detalle">Diseño UX • Guatemala</div>
+    </div>
+    <div class="tarjeta" data-id="carlos">
+      <div class="nombre">Carlos Méndez</div>
+      <div class="detalle">Redes • Mixco</div>
+    </div>
+    <div class="tarjeta" data-id="keiler">
+      <div class="nombre">Keiler</div>
+      <div class="detalle">Ciberseguridad • Guatemala</div>
+    </div>
+    <div class="tarjeta" data-id="maria">
+      <div class="nombre">María Pérez</div>
+      <div class="detalle">Desarrollo Web • Antigua</div>
+    </div>
+  </section>
+
+  <div class="overlay" id="overlay">
+    <div class="modal" id="modal">
+      <h2 class="titulo" id="m-titulo"></h2>
+      <p class="sub" id="m-sub"></p>
+      <div class="bloque">
+        <div class="etiqueta">Descripción</div>
+        <div class="valor" id="m-desc"></div>
+      </div>
+      <div class="bloque">
+        <div class="etiqueta">Contacto</div>
+        <div class="valor" id="m-contacto"></div>
+      </div>
+      <button class="cerrar" id="btn-cerrar">Cerrar</button>
+    </div>
+  </div>
+
+  <script>
+    const datos = {
+      ana:   { nombre:"Ana López", rol:"Diseñadora UX", ubicacion:"Guatemala", contacto:"ana.lopez@example.com",
+               descripcion:"Especialista en investigación de usuarios y prototipado de alta fidelidad." },
+      carlos:{ nombre:"Carlos Méndez", rol:"Ingeniero de Redes", ubicacion:"Mixco", contacto:"carlos.mendez@example.com",
+               descripcion:"Experto en VLANs, routing y seguridad de infraestructura." },
+      keiler:{ nombre:"Keiler", rol:"Analista de Ciberseguridad", ubicacion:"Guatemala", contacto:"keiler@example.com",
+               descripcion:"Simulaciones, respuesta a incidentes y hardening de servidores." },
+      maria: { nombre:"María Pérez", rol:"Desarrolladora Web", ubicacion:"Antigua Guatemala", contacto:"maria.perez@example.com",
+               descripcion:"Front-end con enfoque en accesibilidad y rendimiento." }
+    };
+
+    const overlay = document.getElementById('overlay');
+    const titulo = document.getElementById('m-titulo');
+    const sub = document.getElementById('m-sub');
+    const desc = document.getElementById('m-desc');
+    const contacto = document.getElementById('m-contacto');
+    const btnCerrar = document.getElementById('btn-cerrar');
+
+    document.querySelectorAll('.tarjeta').forEach(t => {
+      t.addEventListener('click', () => {
+        const id = t.getAttribute('data-id');
+        const info = datos[id];
+        if (!info) return;
+        titulo.textContent = info.nombre;
+        sub.textContent = `${info.rol} • ${info.ubicacion}`;
+        desc.textContent = info.descripcion;
+        contacto.textContent = info.contacto;
+        overlay.style.display = 'flex';
+      });
+    });
+
+    btnCerrar.addEventListener('click', () => overlay.style.display = 'none');
+    overlay.addEventListener('click', (e) => { if (e.target === overlay) overlay.style.display = 'none'; });
+  </script>
+</body>
+</html>
